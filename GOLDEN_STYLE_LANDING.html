@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDEN STYLE — Wear Your Attitude</title>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dark: #A07830;
+    --black: #080808;
+    --dark: #0F0F0F;
+    --dark2: #181818;
+    --dark3: #222;
+    --text: #F0F0F0;
+    --text-muted: #999;
+    --green: #22C55E;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font); background: var(--black); color: var(--text); }
+
+  /* EDIT MODE */
+  .edit-mode [data-editable] { outline: 2px dashed rgba(201,168,76,.4); cursor: text; }
+  .edit-mode [data-editable]:hover { outline-color: var(--gold); background: rgba(201,168,76,.04); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+    background: rgba(8,8,8,.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,.15);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 68px;
+  }
+  .nav-logo { font-size: 1.35rem; font-weight: 900; color: var(--gold); letter-spacing: 2px; text-decoration: none; }
+  .nav-tagline { font-size: .62rem; color: var(--text-muted); letter-spacing: 3px; text-transform: uppercase; margin-top: -2px; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: .88rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+  .cart-fab { position: relative; background: var(--gold-dark); color: var(--black); border: none; width: 42px; height: 42px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; transition: background .2s; }
+  .cart-fab:hover { background: var(--gold); }
+  .cart-count { position: absolute; top: -4px; right: -4px; background: #EF4444; color: #fff; width: 18px; height: 18px; border-radius: 50%; font-size: .65rem; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .edit-toggle { background: transparent; border: 1px solid var(--gold-dark); color: var(--gold); padding: 8px 14px; border-radius: 6px; font-size: .78rem; cursor: pointer; }
+  .edit-toggle:hover { background: rgba(201,168,76,.1); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 100px 24px 60px;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,.08) 0%, transparent 70%),
+                linear-gradient(160deg, #0F0F0F 0%, #080808 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: repeating-linear-gradient(90deg, rgba(201,168,76,.03) 0px, rgba(201,168,76,.03) 1px, transparent 1px, transparent 80px);
+  }
+  .hero-eyebrow { font-size: .72rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .hero-title { font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; line-height: 1.05; margin-bottom: 20px; }
+  .hero-title em { font-style: normal; color: var(--gold); }
+  .hero-sub { font-size: 1.1rem; color: var(--text-muted); max-width: 520px; margin: 0 auto 36px; line-height: 1.6; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--black); padding: 14px 32px; border-radius: 8px; font-weight: 800; font-size: .95rem; text-decoration: none; border: none; cursor: pointer; transition: opacity .2s; letter-spacing: .5px; }
+  .btn-primary:hover { opacity: .9; }
+  .btn-wa { background: #128C7E; color: #fff; padding: 14px 28px; border-radius: 8px; font-weight: 700; font-size: .92rem; text-decoration: none; display: flex; align-items: center; gap: 8px; border: none; cursor: pointer; }
+  .btn-wa:hover { background: #0a7066; }
+  .hero-stats { display: flex; gap: 48px; justify-content: center; margin-top: 60px; flex-wrap: wrap; }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-size: 2rem; font-weight: 900; color: var(--gold); }
+  .hero-stat-label { font-size: .72rem; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 80px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow { font-size: .72rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 12px; line-height: 1.15; }
+  .section-title em { font-style: normal; color: var(--gold); }
+  .section-sub { color: var(--text-muted); font-size: .95rem; max-width: 520px; line-height: 1.6; margin-bottom: 48px; }
+  .section-divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,.2), transparent); margin: 0 auto; }
+
+  /* PRODUCTS */
+  #productos { background: var(--dark); }
+  #productos > div { max-width: 1200px; margin: 0 auto; padding: 80px 48px; }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .product-card {
+    background: var(--dark2); border: 1px solid rgba(201,168,76,.12); border-radius: 14px;
+    overflow: hidden; transition: border-color .2s, transform .2s;
+  }
+  .product-card:hover { border-color: rgba(201,168,76,.4); transform: translateY(-3px); }
+  .product-img { width: 100%; aspect-ratio: 1; background: var(--dark3); display: flex; align-items: center; justify-content: center; font-size: 4rem; position: relative; }
+  .product-tag { position: absolute; top: 10px; left: 10px; background: var(--gold-dark); color: var(--black); font-size: .65rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; letter-spacing: 1px; }
+  .product-body { padding: 16px; }
+  .product-name { font-size: .95rem; font-weight: 700; margin-bottom: 6px; }
+  .product-desc { font-size: .78rem; color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+  .product-price-row { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-size: 1.2rem; font-weight: 900; color: var(--gold); }
+  .product-price-sub { font-size: .65rem; color: var(--text-muted); }
+  .add-cart-btn { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--black); border: none; padding: 8px 16px; border-radius: 6px; font-weight: 800; font-size: .8rem; cursor: pointer; }
+  .add-cart-btn:hover { opacity: .9; }
+  .size-selector { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .size-btn { background: var(--dark3); border: 1px solid rgba(255,255,255,.1); color: var(--text-muted); padding: 4px 9px; border-radius: 4px; font-size: .72rem; cursor: pointer; transition: all .15s; }
+  .size-btn.active { border-color: var(--gold); color: var(--gold); }
+
+  /* BRANDS / USP */
+  .usp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .usp-card { background: var(--dark2); border: 1px solid rgba(201,168,76,.12); border-radius: 12px; padding: 24px; }
+  .usp-icon { font-size: 2rem; margin-bottom: 12px; }
+  .usp-title { font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+  .usp-text { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* GALLERY */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 12px; }
+  .gallery-item { background: var(--dark2); border-radius: 10px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 3rem; border: 1px solid rgba(201,168,76,.1); overflow: hidden; }
+  .gallery-item:first-child { grid-column: span 2; grid-row: span 2; font-size: 5rem; }
+
+  /* STEPS */
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .step-card { text-align: center; padding: 24px 16px; }
+  .step-num { width: 44px; height: 44px; border-radius: 50%; background: rgba(201,168,76,.12); border: 1px solid var(--gold-dark); color: var(--gold); font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+  .step-title { font-weight: 700; font-size: .9rem; margin-bottom: 6px; }
+  .step-text { font-size: .8rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* TESTIMONIALS */
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .testi-card { background: var(--dark2); border: 1px solid rgba(201,168,76,.1); border-radius: 12px; padding: 20px; }
+  .testi-stars { color: var(--gold); margin-bottom: 10px; }
+  .testi-text { font-size: .85rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--gold-dark); display: flex; align-items: center; justify-content: center; font-weight: 900; color: var(--black); font-size: .9rem; }
+  .testi-name { font-size: .85rem; font-weight: 700; }
+  .testi-role { font-size: .72rem; color: var(--text-muted); }
+
+  /* CTA */
+  #cta { background: linear-gradient(135deg, var(--dark), #1A1200); text-align: center; border-top: 1px solid rgba(201,168,76,.15); }
+
+  /* FOOTER */
+  footer { background: var(--dark2); border-top: 1px solid rgba(255,255,255,.05); padding: 32px 48px; text-align: center; }
+  .footer-logo { font-size: 1.1rem; font-weight: 900; color: var(--gold); letter-spacing: 2px; margin-bottom: 6px; }
+  .footer-copy { font-size: .75rem; color: var(--text-muted); }
+
+  /* CART SIDEBAR */
+  #cart-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.6); z-index: 300; display: none; }
+  #cart-overlay.open { display: block; }
+  #cart-sidebar {
+    position: fixed; right: 0; top: 0; bottom: 0; width: 380px; background: var(--dark2);
+    z-index: 301; display: flex; flex-direction: column; transform: translateX(100%);
+    transition: transform .3s; border-left: 1px solid rgba(201,168,76,.2);
+  }
+  #cart-sidebar.open { transform: translateX(0); }
+  .cart-head { padding: 20px; border-bottom: 1px solid rgba(255,255,255,.07); display: flex; justify-content: space-between; align-items: center; }
+  .cart-head h3 { font-size: 1.05rem; font-weight: 800; color: var(--gold); }
+  .cart-close { background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
+  .cart-body { flex: 1; overflow-y: auto; padding: 16px; }
+  .cart-empty { color: var(--text-muted); text-align: center; padding: 40px 0; font-size: .88rem; }
+  .cart-item { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .cart-item-emoji { font-size: 2rem; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-size: .88rem; font-weight: 600; }
+  .cart-item-price { font-size: .82rem; color: var(--gold); margin-top: 2px; }
+  .cart-item-qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .cq-btn { background: rgba(255,255,255,.08); border: none; color: var(--text); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+  .cart-foot { padding: 16px; border-top: 1px solid rgba(255,255,255,.07); }
+  .cart-totals { margin-bottom: 14px; }
+  .ct-row { display: flex; justify-content: space-between; font-size: .85rem; margin-bottom: 6px; }
+  .ct-row.main { font-size: 1rem; font-weight: 800; color: var(--gold); }
+  .pay-select { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  .pay-opt { background: var(--dark3); border: 1px solid rgba(255,255,255,.1); color: var(--text-muted); padding: 9px; border-radius: 6px; font-size: .78rem; cursor: pointer; transition: all .15s; text-align: center; }
+  .pay-opt.sel { border-color: var(--gold); color: var(--gold); }
+  .checkout-form { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+  .checkout-form input { padding: 9px 12px; background: var(--dark3); border: 1px solid rgba(255,255,255,.1); border-radius: 6px; color: var(--text); font-size: .85rem; outline: none; }
+  .checkout-form input:focus { border-color: var(--gold); }
+  .checkout-btn { width: 100%; padding: 13px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--black); font-weight: 900; border: none; border-radius: 8px; cursor: pointer; font-size: .95rem; margin-bottom: 8px; }
+  .wa-checkout-btn { width: 100%; padding: 12px; background: #128C7E; color: #fff; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; font-size: .88rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+
+  /* VENTAS COUNTER */
+  .ventas-banner { background: rgba(201,168,76,.08); border: 1px solid rgba(201,168,76,.2); border-radius: 8px; padding: 10px 20px; text-align: center; font-size: .82rem; color: var(--gold); margin-bottom: 40px; }
+
+  /* EDIT PANEL */
+  #edit-panel {
+    position: fixed; bottom: 20px; left: 20px; background: var(--dark2); border: 1px solid var(--gold-dark);
+    border-radius: 12px; padding: 14px 18px; z-index: 500; font-size: .8rem; display: none;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  }
+  #edit-panel.open { display: block; }
+  #edit-panel h4 { color: var(--gold); margin-bottom: 8px; font-size: .85rem; }
+  #edit-panel p { color: var(--text-muted); margin-bottom: 10px; line-height: 1.5; }
+  .ep-btn { background: var(--gold); color: var(--black); border: none; padding: 7px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: .78rem; margin-right: 6px; }
+
+  /* TOAST */
+  #toast { position: fixed; bottom: 24px; right: 24px; background: var(--dark2); border: 1px solid var(--gold); color: var(--text); padding: 12px 20px; border-radius: 8px; font-size: .85rem; z-index: 9998; transform: translateY(80px); opacity: 0; transition: all .3s; }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    #productos > div { padding: 60px 20px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .usp-grid, .steps-grid, .testi-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:first-child { grid-column: span 2; }
+    .hero-stats { gap: 24px; }
+    #cart-sidebar { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .products-grid { grid-template-columns: 1fr; }
+  }
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div>
+    <div class="nav-logo" data-editable="brand">GOLDEN STYLE</div>
+    <div class="nav-tagline" data-editable="tagline">WEAR YOUR ATTITUDE</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#productos">Prendas</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="edit-toggle" onclick="toggleEdit()">✏ Editar página</button>
+    <button class="cart-fab" onclick="openCart()">🛒<span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div>
+    <div class="hero-eyebrow" data-editable="hero-eyebrow">Trujillo · Ropa Urbana Premium</div>
+    <h1 class="hero-title"><span data-editable="hero-t1">Viste con</span> <em data-editable="hero-t2">actitud.</em><br><span data-editable="hero-t3">Destaca siempre.</span></h1>
+    <p class="hero-sub" data-editable="hero-sub">Hoodies, conjuntos, casacas y más. Diseños urbanos premium que combinan estilo, comodidad y exclusividad para quienes se atreven a ser diferentes.</p>
+    <div class="hero-btns">
+      <a href="#productos" class="btn-primary">👕 Ver colección</a>
+      <button class="btn-wa" onclick="openWA()">📱 Pedir por WhatsApp</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-editable="stat1-num">250m²</div>
+        <div class="hero-stat-label" data-editable="stat1-label">Tienda exclusiva</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-editable="stat2-num">100%</div>
+        <div class="hero-stat-label" data-editable="stat2-label">Calidad premium</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num" data-editable="stat3-num">Delivery</div>
+        <div class="hero-stat-label" data-editable="stat3-label">A todo Trujillo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div>
+    <div style="text-align:center;margin-bottom:48px">
+      <div class="section-eyebrow">Colección 2026</div>
+      <h2 class="section-title">Nuestras <em>prendas estrella</em></h2>
+      <p class="section-sub" style="margin:0 auto">Precios finales con IGV 18% incluido. Sin sorpresas, sin cargos ocultos.</p>
+    </div>
+    <div class="ventas-banner" id="ventas-banner">🔥 <span id="ventas-counter">0</span> ventas registradas hoy — ¡Asegura tu prenda!</div>
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- NOSOTROS / USP -->
+<section id="nosotros">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="section-eyebrow">¿Por qué Golden Style?</div>
+    <h2 class="section-title">Estilo urbano hecho <em>para ti</em></h2>
+  </div>
+  <div class="usp-grid">
+    <div class="usp-card">
+      <div class="usp-icon">🏆</div>
+      <div class="usp-title" data-editable="usp1-title">Calidad premium</div>
+      <div class="usp-text" data-editable="usp1-text">Prendas seleccionadas con materiales de primera. Costura reforzada, telas de alto gramaje. Durabilidad garantizada.</div>
+    </div>
+    <div class="usp-card">
+      <div class="usp-icon">✨</div>
+      <div class="usp-title" data-editable="usp2-title">Diseño exclusivo</div>
+      <div class="usp-text" data-editable="usp2-text">Colecciones urbanas modernas en tendencia. Cada prenda refleja una actitud, un estilo de vida único.</div>
+    </div>
+    <div class="usp-card">
+      <div class="usp-icon">🚀</div>
+      <div class="usp-title" data-editable="usp3-title">Delivery express</div>
+      <div class="usp-text" data-editable="usp3-text">Entregas a domicilio en Trujillo. Pide por WhatsApp y recibe en casa. Rápido, seguro y sin complicaciones.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- GALERÍA -->
+<section id="galeria">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="section-eyebrow">Espacios Golden Style</div>
+    <h2 class="section-title">Nuestra tienda en <em>Trujillo</em></h2>
+    <p class="section-sub" style="margin:0 auto">250m² diseñados para una experiencia de compra premium. Fachada moderna, probadores de lujo y ambientación de nivel.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">🏪</div>
+    <div class="gallery-item">👗</div>
+    <div class="gallery-item">🧥</div>
+    <div class="gallery-item">✨</div>
+    <div class="gallery-item">🪞</div>
+  </div>
+  <p style="text-align:center;color:var(--text-muted);font-size:.75rem;margin-top:14px">📷 Activa el modo edición para reemplazar con fotos reales de tu tienda</p>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CÓMO COMPRAR -->
+<section id="como">
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="section-eyebrow">Súper fácil</div>
+    <h2 class="section-title">Tu prenda en <em>4 pasos</em></h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Elige tu prenda</div>
+      <div class="step-text">Explora nuestra colección y selecciona tu talla, color y modelo favorito.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Agrega al carrito</div>
+      <div class="step-text">Añade las prendas que quieras y revisa tu pedido antes de confirmar.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Confirma y paga</div>
+      <div class="step-text">Elige tu método de pago: Yape, Plin, efectivo o tarjeta. Seguro y rápido.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Recibe tu pedido</div>
+      <div class="step-text">Delivery express en Trujillo o recoge en tienda. ¡Tu prenda llega lista para usarla!</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div style="text-align:center;margin-bottom:40px">
+    <div class="section-eyebrow">Clientes satisfechos</div>
+    <h2 class="section-title">Lo que dicen <em>de nosotros</em></h2>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text" data-editable="t1-text">"El hoodie que compré es de una calidad increíble. Súper cómodo y el diseño es exactamente lo que buscaba. 100% recomendado."</div>
+      <div class="testi-author"><div class="testi-avatar">A</div><div><div class="testi-name" data-editable="t1-name">Alejandro R.</div><div class="testi-role">Trujillo</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text" data-editable="t2-text">"Compré el conjunto urbano y llegó al día siguiente. El delivery fue rapidísimo y la prenda superó mis expectativas."</div>
+      <div class="testi-author"><div class="testi-avatar">V</div><div><div class="testi-name" data-editable="t2-name">Valentina C.</div><div class="testi-role">Trujillo</div></div></div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-text" data-editable="t3-text">"La casaca bomber es de otro nivel. Material grueso, costuras perfectas. Ya compré mi segunda prenda en Golden Style."</div>
+      <div class="testi-author"><div class="testi-avatar">M</div><div><div class="testi-name" data-editable="t3-name">Marco S.</div><div class="testi-role">Trujillo</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div style="text-align:center;max-width:600px;margin:0 auto">
+    <div class="section-eyebrow">¡Empieza hoy!</div>
+    <h2 class="section-title">Tu próxima prenda <em>te espera</em></h2>
+    <p style="color:var(--text-muted);margin-bottom:32px;line-height:1.6">Únete a los clientes que ya eligieron vestir con actitud en Trujillo. Pide ahora por WhatsApp o explora la colección completa.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <a href="#productos" class="btn-primary">👕 Ver colección completa</a>
+      <button class="btn-wa" onclick="openWA()">📱 Pedir por WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" style="padding-top:40px;padding-bottom:40px">
+  <div style="display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;align-items:flex-start">
+    <div>
+      <div class="section-eyebrow">Contáctanos</div>
+      <h3 style="font-size:1.4rem;font-weight:900;margin-bottom:10px">Estamos en <em style="color:var(--gold)">Trujillo</em></h3>
+      <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:8px">📍 <span data-editable="contact-dir">Trujillo, La Libertad, Perú</span></p>
+      <p style="color:var(--text-muted);font-size:.88rem;margin-bottom:8px">📱 WhatsApp: <span data-editable="contact-wa">925 792 656</span></p>
+      <p style="color:var(--text-muted);font-size:.88rem">📧 <span data-editable="contact-email">goldenstyle@gmail.com</span></p>
+    </div>
+    <div>
+      <p style="font-size:.75rem;color:var(--text-muted);margin-bottom:6px">Precios incluyen IGV 18% — SUNAT</p>
+      <p style="font-size:.75rem;color:var(--text-muted)">Emitimos boletas y facturas electrónicas</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">GOLDEN STYLE</div>
+  <div class="footer-copy">© 2026 Golden Style S.A.C. · Trujillo, Perú · Todos los derechos reservados</div>
+  <div style="font-size:.7rem;color:var(--text-dim,#444);margin-top:6px">Precios incluyen IGV 18% · RMT SUNAT</div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div id="cart-overlay" onclick="closeCart()"></div>
+<div id="cart-sidebar">
+  <div class="cart-head">
+    <h3>🛒 Tu carrito</h3>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-foot">
+    <div class="cart-totals">
+      <div class="ct-row"><span>Base imponible</span><span id="ct-base">S/ 0.00</span></div>
+      <div class="ct-row"><span>IGV (18%)</span><span id="ct-igv">S/ 0.00</span></div>
+      <div class="ct-row main"><span>TOTAL</span><span id="ct-total">S/ 0.00</span></div>
+    </div>
+    <div class="checkout-form">
+      <input type="text" id="ch-nombre" placeholder="Tu nombre *">
+      <input type="text" id="ch-tel" placeholder="WhatsApp / Teléfono *">
+      <input type="text" id="ch-dir" placeholder="Dirección de entrega">
+    </div>
+    <div class="pay-select">
+      <div class="pay-opt sel" onclick="selPay(this,'Yape/Plin')">📱 Yape/Plin</div>
+      <div class="pay-opt" onclick="selPay(this,'Efectivo')">💵 Efectivo</div>
+      <div class="pay-opt" onclick="selPay(this,'Tarjeta')">💳 Tarjeta</div>
+      <div class="pay-opt" onclick="selPay(this,'Transferencia')">🏦 Transferencia</div>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">✓ CONFIRMAR PEDIDO</button>
+    <button class="wa-checkout-btn" onclick="checkoutWA()">📱 Pedir por WhatsApp</button>
+  </div>
+</div>
+
+<!-- EDIT PANEL -->
+<div id="edit-panel">
+  <h4>✏ Modo Edición Activo</h4>
+  <p>Haz doble clic en cualquier texto<br>para editarlo directamente.</p>
+  <button class="ep-btn" onclick="saveEdits()">💾 Guardar cambios</button>
+  <button onclick="toggleEdit()" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:.78rem">Cerrar</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const WA = '925792656';
+const IGV_RATE = 0.18;
+const LANDING_KEY = 'gs_landing_orders';
+const EDITS_KEY = 'gs_landing_edits';
+let cart = [];
+let selPago = 'Yape/Plin';
+let editMode = false;
+let orders = JSON.parse(localStorage.getItem(LANDING_KEY) || '[]');
+
+// PRODUCTS DATA (same base as ERP)
+let products = JSON.parse(localStorage.getItem('gs_landing_products') || 'null') || [
+  { id:1, nombre:'Hoodie Urbano Premium', cat:'Hoodies', precio:89.90, emoji:'🧥', desc:'Hoodie oversized, tela gruesa 380g, costuras reforzadas. Varios colores.', tallas:['S','M','L','XL'] },
+  { id:2, nombre:'Conjunto Urbano Set', cat:'Conjuntos', precio:129.90, emoji:'👕', desc:'Polo + jogger urbano. Match perfecto. Tela premium stretch.', tallas:['S','M','L','XL'] },
+  { id:3, nombre:'Casaca Urbana Bomber', cat:'Casacas', precio:149.90, emoji:'🧣', desc:'Bomber premium, interior polar, cremallera YKK. Edición limitada.', tallas:['S','M','L','XL','XXL'] },
+  { id:4, nombre:'Jogger Urbano Slim', cat:'Joggers', precio:69.90, emoji:'👖', desc:'Jogger slim fit, tela stretch 4-way. Cómodo todo el día.', tallas:['S','M','L','XL'] },
+  { id:5, nombre:'Polo Oversize Drop', cat:'Polos', precio:49.90, emoji:'👔', desc:'Polo oversized drop shoulder, 100% algodón peinado 200g.', tallas:['M','L','XL','XXL'] },
+  { id:6, nombre:'Polera Urbana Zip', cat:'Hoodies', precio:99.90, emoji:'🎽', desc:'Polera con cierre frontal, cuello alto, bolsillos canguro.', tallas:['S','M','L','XL'] },
+];
+
+let selectedSizes = {};
+
+function fmt(n) { return 'S/ ' + parseFloat(n).toFixed(2); }
+function igvCalc(total) {
+  const igv = total * IGV_RATE / (1 + IGV_RATE);
+  return { igv: parseFloat(igv.toFixed(2)), base: parseFloat((total - igv).toFixed(2)) };
+}
+function today() { return new Date().toLocaleDateString('es-PE'); }
+function nowStr() { return new Date().toLocaleString('es-PE'); }
+function showToast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg;
+  t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000);
+}
+function openWA(msg) {
+  const m = msg || 'Hola+Golden+Style!+Quiero+información+sobre+sus+prendas.';
+  window.open('https://wa.me/51'+WA+'?text='+m, '_blank');
+}
+
+// RENDER PRODUCTS
+function renderProducts() {
+  const g = document.getElementById('products-grid');
+  g.innerHTML = products.map(p => {
+    const { base } = igvCalc(p.precio);
+    return `
+    <div class="product-card">
+      <div class="product-img">
+        ${p.emoji}
+        <span class="product-tag">c/IGV</span>
+      </div>
+      <div class="product-body">
+        <div class="product-name">${p.nombre}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="size-selector" id="sizes-${p.id}">
+          ${p.tallas.map(t => `<button class="size-btn" onclick="selSize(${p.id},'${t}',this)">${t}</button>`).join('')}
+        </div>
+        <div class="product-price-row">
+          <div>
+            <div class="product-price">${fmt(p.precio)}</div>
+            <div class="product-price-sub">Base: ${fmt(base)} + IGV</div>
+          </div>
+          <button class="add-cart-btn" onclick="addCart(${p.id})">+ Carrito</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selSize(id, size, btn) {
+  selectedSizes[id] = size;
+  document.querySelectorAll(`#sizes-${id} .size-btn`).forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function addCart(id) {
+  const p = products.find(x => x.id === id);
+  const size = selectedSizes[id] || p.tallas[0];
+  const key = id + '-' + size;
+  const ex = cart.find(x => x.key === key);
+  if (ex) ex.qty++;
+  else cart.push({ key, id, nombre: p.nombre, emoji: p.emoji, precio: p.precio, talla: size, qty: 1 });
+  renderCart(); updateCartCount();
+  showToast(`✅ ${p.nombre} (${size}) añadido`);
+}
+
+function updateCartCount() {
+  const total = cart.reduce((s,i) => s+i.qty, 0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+function renderCart() {
+  const b = document.getElementById('cart-body');
+  if (!cart.length) { b.innerHTML = '<div class="cart-empty">Tu carrito está vacío<br><br>Explora nuestra colección</div>'; updateTotals(); return; }
+  b.innerHTML = cart.map((item,i) => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.nombre}</div>
+        <div class="cart-item-price">${fmt(item.precio)} · Talla ${item.talla}</div>
+        <div class="cart-item-qty">
+          <button class="cq-btn" onclick="changeQty(${i},-1)">−</button>
+          <span>${item.qty}</span>
+          <button class="cq-btn" onclick="changeQty(${i},1)">+</button>
+          <span style="color:var(--gold);margin-left:8px">${fmt(item.precio*item.qty)}</span>
+        </div>
+      </div>
+    </div>`).join('');
+  updateTotals();
+}
+
+function changeQty(i, d) {
+  cart[i].qty += d;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  renderCart(); updateCartCount();
+}
+
+function updateTotals() {
+  const total = cart.reduce((s,i) => s+i.precio*i.qty, 0);
+  const { igv, base } = igvCalc(total);
+  document.getElementById('ct-base').textContent = fmt(base);
+  document.getElementById('ct-igv').textContent = fmt(igv);
+  document.getElementById('ct-total').textContent = fmt(total);
+}
+
+function openCart() {
+  document.getElementById('cart-overlay').classList.add('open');
+  document.getElementById('cart-sidebar').classList.add('open');
+  renderCart();
+}
+function closeCart() {
+  document.getElementById('cart-overlay').classList.remove('open');
+  document.getElementById('cart-sidebar').classList.remove('open');
+}
+
+function selPay(el, method) {
+  document.querySelectorAll('.pay-opt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+  selPago = method;
+}
+
+function checkout() {
+  if (!cart.length) { showToast('⚠️ Tu carrito está vacío'); return; }
+  const nombre = document.getElementById('ch-nombre').value;
+  const tel = document.getElementById('ch-tel').value;
+  if (!nombre || !tel) { showToast('⚠️ Ingresa tu nombre y teléfono'); return; }
+  const total = cart.reduce((s,i) => s+i.precio*i.qty, 0);
+  const { igv, base } = igvCalc(total);
+  const order = {
+    id: 'LP-' + Date.now(),
+    fecha: today(), hora: nowStr(),
+    cliente: nombre, tel, dir: document.getElementById('ch-dir').value,
+    items: cart.map(i => ({ nombre:i.nombre, talla:i.talla, qty:i.qty, precio:i.precio })),
+    detalle: cart.map(i => i.qty+'x '+i.nombre+' ('+i.talla+')').join(', '),
+    pago: selPago, base, igv, total: parseFloat(total.toFixed(2)),
+    estado: 'Pendiente', canal: 'Landing Web'
+  };
+  orders.push(order);
+  localStorage.setItem(LANDING_KEY, JSON.stringify(orders));
+  cart = []; renderCart(); updateCartCount();
+  closeCart();
+  showToast('✅ Pedido #'+order.id+' confirmado! Te contactamos pronto.');
+  updateVentasBanner();
+  // Notify via WA
+  const msg = encodeURIComponent(`*Nuevo pedido Golden Style*\nCliente: ${nombre}\nTel: ${tel}\nPrendas: ${order.detalle}\nPago: ${selPago}\n*TOTAL: S/${total.toFixed(2)}*`);
+  setTimeout(() => {
+    if (confirm('¿Confirmar pedido por WhatsApp también?')) {
+      window.open('https://wa.me/51'+WA+'?text='+msg, '_blank');
+    }
+  }, 500);
+}
+
+function checkoutWA() {
+  if (!cart.length) { showToast('⚠️ Tu carrito está vacío'); return; }
+  const total = cart.reduce((s,i) => s+i.precio*i.qty, 0);
+  const items = cart.map(i => i.qty+'x '+i.nombre+' ('+i.talla+')').join(', ');
+  const msg = encodeURIComponent(`Hola Golden Style! Quiero confirmar mi pedido:\n${items}\n*TOTAL: S/${total.toFixed(2)}*\nPago: ${selPago}`);
+  window.open('https://wa.me/51'+WA+'?text='+msg, '_blank');
+}
+
+function updateVentasBanner() {
+  const count = orders.length;
+  document.getElementById('ventas-counter').textContent = count;
+}
+
+// EDIT MODE
+function toggleEdit() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  document.getElementById('edit-panel').classList.toggle('open', editMode);
+  if (editMode) {
+    document.querySelectorAll('[data-editable]').forEach(el => {
+      el.contentEditable = 'true';
+      el.setAttribute('spellcheck', 'false');
+    });
+    showToast('✏ Modo edición activado — doble clic para editar');
+  } else {
+    document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = 'false');
+  }
+}
+
+function saveEdits() {
+  const edits = {};
+  document.querySelectorAll('[data-editable]').forEach(el => {
+    edits[el.getAttribute('data-editable')] = el.textContent;
+  });
+  localStorage.setItem(EDITS_KEY, JSON.stringify(edits));
+  showToast('💾 Cambios guardados');
+}
+
+function loadEdits() {
+  const edits = JSON.parse(localStorage.getItem(EDITS_KEY) || 'null');
+  if (!edits) return;
+  Object.entries(edits).forEach(([key, val]) => {
+    const el = document.querySelector(`[data-editable="${key}"]`);
+    if (el) el.textContent = val;
+  });
+}
+
+// EXPORT (for sharing edited version)
+function exportHTML() {
+  const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'GOLDEN_STYLE_LANDING.html';
+  a.click();
+}
+
+// INIT
+renderProducts();
+loadEdits();
+updateVentasBanner();
+</script>
+</body>
+</html>
